@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:22:46.497804Z",
+  "updated_at": "2026-12-07T08:39:15.067291Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
@@ -8,13 +8,12 @@
     "latest_sha": "5877f1502075033c199dfec98e49cbe411538410"
   },
   "build": {
-    "state": "failed",
-    "stage": "patch",
-    "error": "git --no-pager apply --3way --index /home/runner/work/FufuLauncher.UnlockerIsland.Build/FufuLauncher.UnlockerIsland.Build/patches/local.patch\nApplied patch to '.gitignore' cleanly.\nApplied patch to 'FufuLauncher.UnlockerIsland/AntiCensor/AssetRegion.asm' cleanly.\nApplied patch to 'FufuLauncher.UnlockerIsland/Camera/Camera.cpp' cleanly.\nApplied patch to 'FufuLauncher.UnlockerIsland/Core/Hooks.cpp' cleanly.\nFalling back to direct application...\nApplied patch to 'FufuLauncher.UnlockerIsland/Core/dllmain.cpp' cleanly.\nApplied patch to 'FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp' with conflicts.\nApplied patch to 'FufuLauncher.UnlockerIsland/FufuLauncher.UnlockerIsland.vcxproj' cleanly.\nU FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp\n\n",
-    "attempt_id": "47721930616.1",
+    "state": "building",
+    "stage": "fetch",
+    "error": null,
+    "attempt_id": "47782261391.1",
     "wrapper_sha": "c429a4401bc507f47f67109ebbcc11a88087fe51",
-    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/47721930616",
-    "finished_at": "2026-12-07T00:22:46.497386Z"
+    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/47782261391"
   },
   "latest_release": {
     "schema_version": 1,
