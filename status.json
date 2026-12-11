@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T09:49:32.913366Z",
+  "updated_at": "2026-12-11T03:37:45.797965Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
@@ -8,13 +8,12 @@
     "latest_sha": "5877f1502075033c199dfec98e49cbe411538410"
   },
   "build": {
-    "state": "failed",
-    "stage": "patch",
-    "error": "GitHub PUT contents/status.json: gh: status.json does not match 1259936a71fabfea7bb43c7ae88dea89e53d1fd0 (HTTP 409)",
-    "attempt_id": "48518321292.1",
+    "state": "building",
+    "stage": "fetch",
+    "error": null,
+    "attempt_id": "48707147880.1",
     "wrapper_sha": "c429a4401bc507f47f67109ebbcc11a88087fe51",
-    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/48518321292",
-    "finished_at": "2026-12-10T09:49:32.912979Z"
+    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/48707147880"
   },
   "latest_release": {
     "schema_version": 1,
