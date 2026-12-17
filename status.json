@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T07:00:04.750986Z",
+  "updated_at": "2026-12-17T07:00:06.766837Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
@@ -9,7 +9,7 @@
   },
   "build": {
     "state": "building",
-    "stage": "package",
+    "stage": "release",
     "error": null,
     "attempt_id": "49996608106.1",
     "wrapper_sha": "3a6cf1868e6f2ba95e75ca2a7d427ae95d86adf8",
