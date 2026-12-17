@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T07:00:12.866446Z",
+  "updated_at": "2026-12-17T07:00:18.737427Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
-    "pinned_sha": "7879bc1dc010bbc4bf4d9ca022146edba9fbd83c",
+    "pinned_sha": "4955579d4a9e5211b694966e69f0dfd9bba8ed0c",
     "latest_sha": "4955579d4a9e5211b694966e69f0dfd9bba8ed0c"
   },
   "build": {
-    "state": "building",
-    "stage": "lock",
+    "state": "success",
+    "stage": "complete",
     "error": null,
     "attempt_id": "49996608106.1",
     "wrapper_sha": "3a6cf1868e6f2ba95e75ca2a7d427ae95d86adf8",
-    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/49996608106"
+    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/49996608106",
+    "finished_at": "2026-12-17T07:00:18.737402Z"
   },
   "latest_release": {
     "schema_version": 1,
@@ -97,5 +98,6 @@
         "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/build.log"
       }
     ]
-  }
+  },
+  "lock_updated": true
 }
