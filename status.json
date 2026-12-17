@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T07:00:06.766837Z",
+  "updated_at": "2026-12-17T07:00:12.866446Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
@@ -9,7 +9,7 @@
   },
   "build": {
     "state": "building",
-    "stage": "release",
+    "stage": "lock",
     "error": null,
     "attempt_id": "49996608106.1",
     "wrapper_sha": "3a6cf1868e6f2ba95e75ca2a7d427ae95d86adf8",
@@ -17,84 +17,84 @@
   },
   "latest_release": {
     "schema_version": 1,
-    "version": "upstream-7879bc1dc010-45664256003.1",
-    "built_at": "2026-11-25T17:24:39.208758Z",
+    "version": "upstream-4955579d4a9e-49996608106.1",
+    "built_at": "2026-12-17T07:00:06.654439Z",
     "upstream": {
       "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
       "branch": "master",
-      "sha": "7879bc1dc010bbc4bf4d9ca022146edba9fbd83c",
-      "url": "https://github.com/FufuLauncher/FufuLauncher.UnlockerIsland/commit/7879bc1dc010bbc4bf4d9ca022146edba9fbd83c"
+      "sha": "4955579d4a9e5211b694966e69f0dfd9bba8ed0c",
+      "url": "https://github.com/FufuLauncher/FufuLauncher.UnlockerIsland/commit/4955579d4a9e5211b694966e69f0dfd9bba8ed0c"
     },
     "wrapper": {
       "repository": "Haku-taku/FufuLauncher.UnlockerIsland.Build",
-      "sha": "332f2971dba391fc9beb3c5a8f0378eb81b206d4",
-      "inputs_sha256": "15159be905e061e98214f632a3d61778faa58e6e4821784cf0c25c97c51efcbc"
+      "sha": "3a6cf1868e6f2ba95e75ca2a7d427ae95d86adf8",
+      "inputs_sha256": "071a127989336b71c0d04443f6ca1dc5ab3e67c1340efd4d4ecb8ea18fd0ad37"
     },
     "config": {
       "source_url": "https://raw.githubusercontent.com/CodeCubist/FufuLauncher--Plugins/main/FuFuPlugin.zip",
-      "resolved_url": "https://raw.githubusercontent.com/CodeCubist/FufuLauncher--Plugins/06da24fcf988d0da41e11fe1d764c32fc573e332/FuFuPlugin.zip",
+      "resolved_url": "https://raw.githubusercontent.com/CodeCubist/FufuLauncher--Plugins/887184db3ff3e75b7cd01e6f5fae176d1c774fa3/FuFuPlugin.zip",
       "repository": "CodeCubist/FufuLauncher--Plugins",
-      "revision": "06da24fcf988d0da41e11fe1d764c32fc573e332",
-      "sha256": "ad658369f2461b64c8bd12bba9993ba9ecc362f84d693ef527d962856fa2a915",
-      "fetched_at": "2026-11-25T17:24:37.341004+00:00"
+      "revision": "887184db3ff3e75b7cd01e6f5fae176d1c774fa3",
+      "sha256": "a1e92d4dec7290e15a6040bcc51449dabd77472de93827bcb010248f41c1cd4b",
+      "fetched_at": "2026-12-17T07:00:04.740607+00:00"
     },
-    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/45664256003",
+    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/49996608106",
     "target": "windows-x86_64",
     "toolchain": {
       "clang": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
       "xwin": "xwin 0.10.0",
       "minhook_sha": "9fbd087432700d73fc571118d6a9697a36443d88"
     },
-    "release_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/tag/upstream-7879bc1dc010-45664256003.1",
+    "release_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/tag/upstream-4955579d4a9e-49996608106.1",
     "assets": [
       {
         "name": "FuFuPlugin-windows-x86_64.zip",
         "kind": "plugin",
-        "size": 312135,
-        "sha256": "49cbc9f001d10a4447c816f303667d6adda027b69f7dcb025ecbab0576a1c0a5",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/FuFuPlugin-windows-x86_64.zip"
+        "size": 279394,
+        "sha256": "558c16ac06247eb246c5e6d01a951b249b2023d2af2517357814ad81e61cf38e",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/FuFuPlugin-windows-x86_64.zip"
       },
       {
         "name": "FufuLauncher.UnlockerIsland.dll",
         "kind": "dll",
-        "size": 758784,
-        "sha256": "610f506b2aa9105c293fd736ffac9f32293f82d700469bc1684b9be02fd4ef1f",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/FufuLauncher.UnlockerIsland.dll"
+        "size": 628736,
+        "sha256": "3013d4333a9c85d4aedd365ca95332016e9dc94e61575301fac2b6e2b0ab32bb",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/FufuLauncher.UnlockerIsland.dll"
       },
       {
         "name": "FuFuPlugin-source.tar.gz",
         "kind": "source",
-        "size": 317747,
-        "sha256": "8e849156a9ec0a037200e7aeb0ccb36b437b2164d543e46af54d199041e50572",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/FuFuPlugin-source.tar.gz"
+        "size": 312151,
+        "sha256": "c03e58a332b4ba4c4e94e40624ca9cf61ab063523cdf464cd0159b4afa0e3069",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/FuFuPlugin-source.tar.gz"
       },
       {
         "name": "config.ini",
         "kind": "config",
-        "size": 5285,
-        "sha256": "ad658369f2461b64c8bd12bba9993ba9ecc362f84d693ef527d962856fa2a915",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/config.ini"
+        "size": 5350,
+        "sha256": "a1e92d4dec7290e15a6040bcc51449dabd77472de93827bcb010248f41c1cd4b",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/config.ini"
       },
       {
         "name": "config-source.json",
         "kind": "config-provenance",
         "size": 495,
-        "sha256": "106fadcbb281dd97ec68fd5af074cfbaade9aa1e9277ae4b7ce72585e3fa21bb",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/config-source.json"
+        "sha256": "e49d76332732779cb53182c611f77b7c1c3c723536c8ee66315816b86d911a4a",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/config-source.json"
       },
       {
         "name": "build-info.json",
         "kind": "build-provenance",
         "size": 1464,
-        "sha256": "9d5234abd250df64ec45dbc152f18fd3a2e9023ae1d5e1e1cb9cb560ddd2f00b",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/build-info.json"
+        "sha256": "895d520ef78c4502362fe0738a7d5e9d17697fc617f061a6b652a8abc766d4e1",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/build-info.json"
       },
       {
         "name": "build.log",
         "kind": "log",
         "size": 2232,
-        "sha256": "58770445aa6732098080c432b6ceb89e51c504a0c24c8f5258b01e3f47959f71",
-        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-7879bc1dc010-45664256003.1/build.log"
+        "sha256": "2fa4c5105d0b69dbf6b1dac5f89e8eaaa71177a438387d2714477af594a85613",
+        "url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/releases/download/upstream-4955579d4a9e-49996608106.1/build.log"
       }
     ]
   }
