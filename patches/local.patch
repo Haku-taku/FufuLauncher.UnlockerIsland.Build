@@ -13,7 +13,7 @@ index e7f5ddb5590d9bd3bf755d5694c8dc4f40aba2f4..2346e26f8bccf1590a6351edd41c8158
 +
 +build.sh
 diff --git a/FufuLauncher.UnlockerIsland/AntiCensor/AssetRegion.asm b/FufuLauncher.UnlockerIsland/AntiCensor/AssetRegion.asm
-index bcb1aa8a08f470e97805f0fa4a66d5eb4568e180..5295c21c39b34c5dc19e20dfad016526a6d4e892 100644
+index 91bce3e66f5b83cb3df28253c052a3a6e3f0a26e..439b635c4b5d5b9b1ec8ae87b325693ee1dd4e3c 100644
 --- a/FufuLauncher.UnlockerIsland/AntiCensor/AssetRegion.asm
 +++ b/FufuLauncher.UnlockerIsland/AntiCensor/AssetRegion.asm
 @@ -5,11 +5,12 @@ EXTERN AntiCensorOriginalComparison:QWORD
@@ -42,10 +42,10 @@ index bcb1aa8a08f470e97805f0fa4a66d5eb4568e180..5295c21c39b34c5dc19e20dfad016526
  .code
  
 diff --git a/FufuLauncher.UnlockerIsland/Camera/Camera.cpp b/FufuLauncher.UnlockerIsland/Camera/Camera.cpp
-index dc95f83b645f46db77902d8314e17d44f015ca71..c3f4cdf66eb8c4b2c1bf42c8ba60eceb05ea134b 100644
+index edf6411f69ac951fcf104cee58268025f65eace3..7668249f817b7e9e6f1898cc19b83fe0de001c7f 100644
 --- a/FufuLauncher.UnlockerIsland/Camera/Camera.cpp
 +++ b/FufuLauncher.UnlockerIsland/Camera/Camera.cpp
-@@ -150,6 +150,12 @@ namespace Camera
+@@ -146,6 +146,12 @@ namespace Camera
          if (now - g_LastRefresh <= 2000) return;
          g_LastRefresh = now;
  
@@ -59,7 +59,7 @@ index dc95f83b645f46db77902d8314e17d44f015ca71..c3f4cdf66eb8c4b2c1bf42c8ba60eceb
          g_Transform = nullptr;
          g_SecondaryTransform = nullptr;
 diff --git a/FufuLauncher.UnlockerIsland/Core/Hooks.cpp b/FufuLauncher.UnlockerIsland/Core/Hooks.cpp
-index 8ac5642c0aed6023bdc9e89a807d89be5ce2d187..398c779d93b864dcf1064ca36e68351090a67451 100644
+index 43deae81bbc33a996638da73c3c7e49c556a9b99..c2f542af24b0e0436e4652230324354c7d9d0afd 100644
 --- a/FufuLauncher.UnlockerIsland/Core/Hooks.cpp
 +++ b/FufuLauncher.UnlockerIsland/Core/Hooks.cpp
 @@ -9,6 +9,7 @@ Licensed under the AGPL-3.0 License.
@@ -68,9 +68,9 @@ index 8ac5642c0aed6023bdc9e89a807d89be5ce2d187..398c779d93b864dcf1064ca36e683510
  #include "../Config/Config.h"
 +#include "Hotkey.h"
  #include "Utils.h"
- #include "Compatibility.h"
  #include "../MinHook/MinHook.h"
-@@ -441,21 +442,19 @@ bool Hooks::CanApplyCameraOffset()
+ #include "SharedState.h"
+@@ -392,21 +393,19 @@ bool Hooks::CanApplyCameraOffset()
  }
  
  static std::atomic<bool> g_IsAimingCamera{false};
@@ -96,7 +96,7 @@ index 8ac5642c0aed6023bdc9e89a807d89be5ce2d187..398c779d93b864dcf1064ca36e683510
  
      const bool freeCameraActive = FreeCamera::IsActive();
      if (previousFreeCameraActive && !freeCameraActive)
-@@ -489,6 +488,11 @@ static void UpdateCameraFeatures()
+@@ -440,6 +439,11 @@ static void UpdateCameraFeatures()
      CameraOffset::Tick(!isAimingCamera && !dialogueOrCutsceneActive, false);
  }
  
@@ -105,10 +105,10 @@ index 8ac5642c0aed6023bdc9e89a807d89be5ce2d187..398c779d93b864dcf1064ca36e683510
 +static Hotkey::Latch g_AutoCookHotkey;
 +static Hotkey::Latch g_AutoExpHotkey;
 +
- int32_t WINAPI hk_ChangeFov(void* __this, float value)
+ void WINAPI hk_ChangeFov(void* __this, float value)
  {
      if (!g_GameUpdateInit.load()) g_GameUpdateInit.store(true);
-@@ -533,8 +537,11 @@ int32_t WINAPI hk_ChangeFov(void* __this, float value)
+@@ -484,8 +488,11 @@ void WINAPI hk_ChangeFov(void* __this, float value)
          }
      }
  
@@ -122,7 +122,7 @@ index 8ac5642c0aed6023bdc9e89a807d89be5ce2d187..398c779d93b864dcf1064ca36e683510
      {
          if (canOpenUI)
          {
-@@ -543,8 +550,7 @@ int32_t WINAPI hk_ChangeFov(void* __this, float value)
+@@ -494,8 +501,7 @@ void WINAPI hk_ChangeFov(void* __this, float value)
              std::cout << "[Hotkey] Auto Cook function triggered." << std::endl;
          }
      }
@@ -340,7 +340,7 @@ index a8d757eecb30fdc811fc2dec61dc94437351ec90..f17b8cb5bcad6ce8f784685b8a999e5f
              Hooks::RequestOpenCraft();
              Sleep(500);
 diff --git a/FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp b/FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp
-index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4dea1cf32c8 100644
+index b9b0951f650b646d2b32b4f3bb2355b807e3ae9b..6236c5987e7a244a6e3d7aa1c517635641fa4bef 100644
 --- a/FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp
 +++ b/FufuLauncher.UnlockerIsland/FreeCamera/FreeCamera.cpp
 @@ -6,6 +6,7 @@ Licensed under the AGPL-3.0 License.
@@ -349,11 +349,11 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
  #include "../Config/Config.h"
 +#include "../Core/Hotkey.h"
  
+ #include <array>
  #include <atomic>
- #include <iostream>
-@@ -29,6 +30,9 @@ namespace FreeCamera
-         WNDPROC g_OldWndProc = nullptr;
-         HHOOK g_KbHook = nullptr;
+@@ -31,6 +32,9 @@ namespace FreeCamera
+         enum class KeyState { Up, Forwarded, Suppressed };
+         std::array<KeyState, 256> g_KeyboardState{}; // Owned by InputThread.
  
 +        Hotkey::Latch g_FreeCamHotkey;
 +        Hotkey::Latch g_FreeCamLockHotkey;
@@ -361,57 +361,29 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
          bool IsFlightKey(DWORD key)
          {
              auto& config = Config::Get();
-@@ -43,11 +47,48 @@ namespace FreeCamera
-             if (nCode >= 0 && lParam)
+@@ -45,13 +49,18 @@ namespace FreeCamera
+             if (nCode == HC_ACTION && lParam)
              {
-                 auto* keyboard = reinterpret_cast<KBDLLHOOKSTRUCT*>(lParam);
--                if (IsFlightKey(keyboard->vkCode)) return 1;
-+                const DWORD key = keyboard->vkCode;
+                 const auto& keyboard = *reinterpret_cast<const KBDLLHOOKSTRUCT*>(lParam);
+-                if (keyboard.vkCode < g_KeyboardState.size())
++                const DWORD key = keyboard.vkCode;
 +                // Before the swallow test: Hotkey has to keep seeing a key that
 +                // is about to be hidden from GetAsyncKeyState.
 +                Hotkey::NoteKeyEvent(static_cast<int>(key),
 +                    wParam == WM_KEYDOWN || wParam == WM_SYSKEYDOWN);
-+                if (IsFlightKey(key)) return 1;
-             }
-             return CallNextHookEx(g_KbHook, nCode, wParam, lParam);
-         }
- 
-+
-+        // A low-level hook runs on the thread that installed it: the system
-+        // queues the callback there and blocks the input path until it
-+        // returns. Under Wine that wait gives up after 2s, so owning the hook
-+        // from a thread with no message loop added a 2s stall to every
-+        // keystroke (mouse was unaffected -- only WH_KEYBOARD_LL is set).
-+        // This thread exists purely to own the hook and pump for it.
-+        DWORD WINAPI KbHookThread(LPVOID)
-+        {
-+            // Installed unconditionally. Whether the hook swallows anything
-+            // is IsFlightKey's call, and that already requires the free
-+            // camera to be active. Gating the install on enable_free_cam
-+            // instead left the hook missing whenever the setting was turned
-+            // on after startup -- config.ini is hot-reloaded -- and with no
-+            // hook nothing filled Hotkey's key table.
-+            g_KbHook = SetWindowsHookExA(
-+                WH_KEYBOARD_LL, KbProc, GetModuleHandleA(nullptr), 0);
-+            if (!g_KbHook) {
-+                std::cout << "   -> [WARN] Keyboard hook unavailable; flight "
-+                             "keys are swallowed only while the game window "
-+                             "is focused." << std::endl;
-+                return 0;
-+            }
-+
-+            MSG msg;
-+            while (GetMessageW(&msg, nullptr, 0, 0) > 0) {
-+                TranslateMessage(&msg);
-+                DispatchMessageW(&msg);
-+            }
-+            return 0;
-+        }
-+
-         LRESULT CALLBACK WndProcHook(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
-         {
-             if (g_Active.load(std::memory_order_relaxed) &&
-@@ -56,6 +97,12 @@ namespace FreeCamera
++                if (key < g_KeyboardState.size())
+                 {
+-                    auto& state = g_KeyboardState[keyboard.vkCode];
++                    auto& state = g_KeyboardState[key];
+                     const bool released = (keyboard.flags & LLKHF_UP) != 0;
+                     // Keep repeats and release paired with the original keydown.
+                     if (!released && state == KeyState::Up)
+-                        state = IsFlightKey(keyboard.vkCode) ? KeyState::Suppressed : KeyState::Forwarded;
++                        state = IsFlightKey(key) ? KeyState::Suppressed : KeyState::Forwarded;
+                     const bool suppress = state == KeyState::Suppressed;
+                     if (released) state = KeyState::Up;
+                     if (suppress) return 1;
+@@ -75,6 +84,12 @@ namespace FreeCamera
                  if (msg == WM_KEYDOWN || msg == WM_KEYUP ||
                      msg == WM_SYSKEYDOWN || msg == WM_SYSKEYUP)
                  {
@@ -424,7 +396,7 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
                      if (IsFlightKey(static_cast<DWORD>(wParam))) return 0;
                  }
                  if (msg == WM_INPUT)
-@@ -79,11 +126,7 @@ namespace FreeCamera
+@@ -98,11 +113,7 @@ namespace FreeCamera
                                                         raw->data.mouse.lLastY);
                                  return 0;
                              }
@@ -437,7 +409,7 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
                          }
                      }
                  }
-@@ -99,16 +142,15 @@ namespace FreeCamera
+@@ -118,16 +129,15 @@ namespace FreeCamera
              g_OldWndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(
                  hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(WndProcHook)));
  
@@ -463,7 +435,7 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
          }
  
          void ApplyNow()
-@@ -162,8 +204,6 @@ namespace FreeCamera
+@@ -181,8 +191,6 @@ namespace FreeCamera
  
          DWORD WINAPI InputThread(LPVOID)
          {
@@ -471,9 +443,9 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
 -            bool previousLock = false;
              LARGE_INTEGER frequency, previousTime, currentTime;
              QueryPerformanceFrequency(&frequency);
-             QueryPerformanceCounter(&previousTime);
-@@ -188,23 +228,20 @@ namespace FreeCamera
-                     !config.enable_free_cam)
+             HWND hwnd = nullptr;
+@@ -224,23 +232,20 @@ namespace FreeCamera
+                 if (!config.enable_free_cam)
                  {
                      if (g_Active.load(std::memory_order_relaxed)) ToggleActive();
 -                    previousToggle = false;
@@ -503,74 +475,11 @@ index a9487e2434e569425dbea0dd9a8a4c29a7321387..8f6fb845db3c7a07b16078f45263f4de
  
                  QueryPerformanceCounter(&currentTime);
                  float deltaSeconds = static_cast<float>(
-@@ -234,39 +271,39 @@ namespace FreeCamera
-                     Camera::RotateVector(rotation, {1, 0, 0});
- 
-                 float speed = config.free_cam_move_speed;
--                if (GetAsyncKeyState(VK_SHIFT) & 0x8000)
-+                if (Hotkey::IsDown(VK_SHIFT))
-                 {
-                     speed *= config.free_cam_sprint_mult;
-                 }
-                 float step = speed * deltaSeconds;
- 
-                 Vector3 position = g_FreeCamPos;
--                if (GetAsyncKeyState('W') & 0x8000)
-+                if (Hotkey::IsDown('W'))
-                 {
-                     position.x += forward.x * step;
-                     position.y += forward.y * step;
-                     position.z += forward.z * step;
-                 }
--                if (GetAsyncKeyState('S') & 0x8000)
-+                if (Hotkey::IsDown('S'))
-                 {
-                     position.x -= forward.x * step;
-                     position.y -= forward.y * step;
-                     position.z -= forward.z * step;
-                 }
--                if (GetAsyncKeyState('D') & 0x8000)
-+                if (Hotkey::IsDown('D'))
-                 {
-                     position.x += right.x * step;
-                     position.y += right.y * step;
-                     position.z += right.z * step;
-                 }
--                if (GetAsyncKeyState('A') & 0x8000)
-+                if (Hotkey::IsDown('A'))
-                 {
-                     position.x -= right.x * step;
-                     position.y -= right.y * step;
-                     position.z -= right.z * step;
-                 }
--                if (GetAsyncKeyState(VK_SPACE) & 0x8000) position.y += step;
--                if (GetAsyncKeyState(VK_CONTROL) & 0x8000) position.y -= step;
-+                if (Hotkey::IsDown(VK_SPACE)) position.y += step;
-+                if (Hotkey::IsDown(VK_CONTROL)) position.y -= step;
-                 g_FreeCamPos = position;
-             }
-             return 0;
-@@ -283,11 +320,13 @@ namespace FreeCamera
-             return;
-         }
- 
--        g_KbHook = SetWindowsHookExA(
--            WH_KEYBOARD_LL, KbProc, GetModuleHandleA(nullptr), 0);
-         g_Ready.store(true, std::memory_order_relaxed);
-         std::cout << "   -> FreeCamera ready." << std::endl;
- 
-+        // The keyboard hook needs its own pumping thread -- see KbHookThread.
-+        // InputThread cannot host it: it sleeps for 15s and polls for the game
-+        // window before its message loop starts.
-+        CreateThread(nullptr, 0, KbHookThread, nullptr, 0, nullptr);
-         CreateThread(nullptr, 0, InputThread, nullptr, 0, nullptr);
-         std::cout << "   -> Free-camera input window hook scheduled." << std::endl;
-     }
 diff --git a/FufuLauncher.UnlockerIsland/FufuLauncher.UnlockerIsland.vcxproj b/FufuLauncher.UnlockerIsland/FufuLauncher.UnlockerIsland.vcxproj
-index 9e2aec3665b389c600911dcbc9b0cbfd0c3d9850..20a66341d76d3a3e36ba08e8c73cb14a2300ff5c 100644
+index 4b0c6ee7c4c77ac5a063cd4c015a87d8df9bd7a2..cb5830cbbbf81c9e1505dfa1b48ca5e4c3f37645 100644
 --- a/FufuLauncher.UnlockerIsland/FufuLauncher.UnlockerIsland.vcxproj
 +++ b/FufuLauncher.UnlockerIsland/FufuLauncher.UnlockerIsland.vcxproj
-@@ -169,6 +169,7 @@
+@@ -170,6 +170,7 @@
          <ClInclude Include="MinHook\MinHook.h"/>
          <ClInclude Include="Scanner\Scanner.h"/>
          <ClInclude Include="Core\Utils.h"/>
