@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:23:49.251173Z",
+  "updated_at": "2026-12-26T14:57:47.291021Z",
   "upstream": {
     "repository": "FufuLauncher/FufuLauncher.UnlockerIsland",
     "branch": "master",
@@ -11,10 +11,10 @@
     "state": "failed",
     "stage": "setup",
     "error": "Workflow setup failed; see run_url",
-    "attempt_id": "51915081142.1",
+    "attempt_id": "51964576195.1",
     "wrapper_sha": "1dcc205a456fb040242e32326546f730ae5440c1",
-    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/51915081142",
-    "finished_at": "2026-12-26T07:23:49.251147Z"
+    "run_url": "https://github.com/Haku-taku/FufuLauncher.UnlockerIsland.Build/actions/runs/51964576195",
+    "finished_at": "2026-12-26T14:57:47.291002Z"
   },
   "latest_release": {
     "schema_version": 1,
